@@ -2,7 +2,7 @@
 
 本專案附於 Javad Alizargar（國立臺北護理健康大學）的國科會 116 年度研究計畫。[StatWhy 互動求解器](https://statwhy.com/javad116)接受篩檢誤差上限與耗時設定，先在校準批次搜尋門檻，再回傳兩個保留批次情境的估計、分母與批次重抽樣區間。
 
-[API 說明及本機執行方式](interactive/README.md)提供可直接呼叫的 POST 接口、輸入範例、合成資料來源及重現步驟。[繁體中文研究圖](figures-zh-TW/)含向量版與製圖資料。研究圖報告固定基準條件；求解器會依輸入重新計算。
+[API 說明及本機執行方式](interactive/README.md)提供可直接呼叫的 POST 接口、輸入範例、合成資料來源及重現步驟。[最新版圖 1](figures-zh-TW/figure1-cm03/)與[原始繁體中文研究圖](figures-zh-TW/)含向量版與製圖資料。研究圖報告固定基準條件；求解器會依輸入重新計算。
 
 Electrical qualification of silicon nitride nanopore chips, with a public deterministic threshold solver and an archived synthetic evaluation. The code and data accompany a proposed experimental study at the National Taipei University of Nursing and Health Sciences.
 

@@ -7,3 +7,7 @@ pilot/*.svg -text !eol
 *.gz binary !eol
 figures-zh-TW/*.svg binary !eol
 figures-zh-TW/figure_data.json -text !eol whitespace=cr-at-eol
+
+# Keep the checksum-addressed Figure 1 release bytes.
+figures-zh-TW/figure1-cm03/* -text
+figures-zh-TW/figure1-cm03/*.svg -diff
