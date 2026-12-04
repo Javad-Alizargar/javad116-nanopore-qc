@@ -1,0 +1,265 @@
+{
+  "purpose": "Prospective planning sensitivity only. No pilot observations, supplier data, or qualification results are used.",
+  "model": "Independent lots and exchangeable devices within each lot. Beta-binomial counts at specified mean and ICC. Failure prevalence ICC and conditional miss ICC refer to different outcomes. The clustered zero-miss bound conditions on observed per-lot failure counts and assumes an ICC; it is not a guarantee for new lots.",
+  "one_sided_alpha": 0.05,
+  "minimum_independent_failing_devices_if_zero_misses": {
+    "0.1": 29,
+    "0.05": 59
+  },
+  "enrollment_scenarios": [
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.1,
+      "reference_failure_icc": 0.0,
+      "probability_of_at_least_29_reference_failures": 0.000411,
+      "probability_of_at_least_59_reference_failures": 0.0
+    },
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.1,
+      "reference_failure_icc": 0.05,
+      "probability_of_at_least_29_reference_failures": 0.018937,
+      "probability_of_at_least_59_reference_failures": 0.0
+    },
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.1,
+      "reference_failure_icc": 0.1,
+      "probability_of_at_least_29_reference_failures": 0.04755,
+      "probability_of_at_least_59_reference_failures": 9e-06
+    },
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.2,
+      "reference_failure_icc": 0.0,
+      "probability_of_at_least_29_reference_failures": 0.613069,
+      "probability_of_at_least_59_reference_failures": 0.0
+    },
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.2,
+      "reference_failure_icc": 0.05,
+      "probability_of_at_least_29_reference_failures": 0.558044,
+      "probability_of_at_least_59_reference_failures": 0.000487
+    },
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.2,
+      "reference_failure_icc": 0.1,
+      "probability_of_at_least_29_reference_failures": 0.534889,
+      "probability_of_at_least_59_reference_failures": 0.004483
+    },
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.3,
+      "reference_failure_icc": 0.0,
+      "probability_of_at_least_29_reference_failures": 0.998881,
+      "probability_of_at_least_59_reference_failures": 0.009185
+    },
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.3,
+      "reference_failure_icc": 0.05,
+      "probability_of_at_least_29_reference_failures": 0.975521,
+      "probability_of_at_least_59_reference_failures": 0.06686
+    },
+    {
+      "lots": 5,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.3,
+      "reference_failure_icc": 0.1,
+      "probability_of_at_least_29_reference_failures": 0.938377,
+      "probability_of_at_least_59_reference_failures": 0.116014
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.1,
+      "reference_failure_icc": 0.0,
+      "probability_of_at_least_29_reference_failures": 0.165752,
+      "probability_of_at_least_59_reference_failures": 0.0
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.1,
+      "reference_failure_icc": 0.05,
+      "probability_of_at_least_29_reference_failures": 0.254635,
+      "probability_of_at_least_59_reference_failures": 5.7e-05
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.1,
+      "reference_failure_icc": 0.1,
+      "probability_of_at_least_29_reference_failures": 0.288945,
+      "probability_of_at_least_59_reference_failures": 0.001106
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.2,
+      "reference_failure_icc": 0.0,
+      "probability_of_at_least_29_reference_failures": 0.999563,
+      "probability_of_at_least_59_reference_failures": 0.047691
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.2,
+      "reference_failure_icc": 0.05,
+      "probability_of_at_least_29_reference_failures": 0.984782,
+      "probability_of_at_least_59_reference_failures": 0.141049
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.2,
+      "reference_failure_icc": 0.1,
+      "probability_of_at_least_29_reference_failures": 0.955126,
+      "probability_of_at_least_59_reference_failures": 0.192614
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.3,
+      "reference_failure_icc": 0.0,
+      "probability_of_at_least_29_reference_failures": 1.0,
+      "probability_of_at_least_59_reference_failures": 0.973169
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.3,
+      "reference_failure_icc": 0.05,
+      "probability_of_at_least_29_reference_failures": 0.999996,
+      "probability_of_at_least_59_reference_failures": 0.889646
+    },
+    {
+      "lots": 8,
+      "devices_per_lot": 30,
+      "reference_failure_prevalence": 0.3,
+      "reference_failure_icc": 0.1,
+      "probability_of_at_least_29_reference_failures": 0.999803,
+      "probability_of_at_least_59_reference_failures": 0.830487
+    }
+  ],
+  "zero_miss_sensitivity": [
+    {
+      "reference_failures_per_lot": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "conditional_miss_icc": 0.0,
+      "one_sided_95_upper_if_zero_misses": 0.095034
+    },
+    {
+      "reference_failures_per_lot": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "conditional_miss_icc": 0.05,
+      "one_sided_95_upper_if_zero_misses": 0.106821
+    },
+    {
+      "reference_failures_per_lot": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "conditional_miss_icc": 0.1,
+      "one_sided_95_upper_if_zero_misses": 0.118565
+    },
+    {
+      "reference_failures_per_lot": [
+        1,
+        3,
+        6,
+        8,
+        12
+      ],
+      "conditional_miss_icc": 0.0,
+      "one_sided_95_upper_if_zero_misses": 0.095034
+    },
+    {
+      "reference_failures_per_lot": [
+        1,
+        3,
+        6,
+        8,
+        12
+      ],
+      "conditional_miss_icc": 0.05,
+      "one_sided_95_upper_if_zero_misses": 0.11164
+    },
+    {
+      "reference_failures_per_lot": [
+        1,
+        3,
+        6,
+        8,
+        12
+      ],
+      "conditional_miss_icc": 0.1,
+      "one_sided_95_upper_if_zero_misses": 0.126901
+    },
+    {
+      "reference_failures_per_lot": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "conditional_miss_icc": 0.0,
+      "one_sided_95_upper_if_zero_misses": 0.060503
+    },
+    {
+      "reference_failures_per_lot": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "conditional_miss_icc": 0.05,
+      "one_sided_95_upper_if_zero_misses": 0.068016
+    },
+    {
+      "reference_failures_per_lot": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "conditional_miss_icc": 0.1,
+      "one_sided_95_upper_if_zero_misses": 0.07552
+    }
+  ]
+}

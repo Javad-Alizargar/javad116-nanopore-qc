@@ -1,0 +1,68 @@
+{
+  "source_local_path": "nanopore-observability/results/step05/panel_evidence.json",
+  "source_sha256": "3f478145feefd738d2ef1d618cf4e738818a2a6d3ad758dcfd8cd30223d38dbe",
+  "verification_source_hashes": {
+    "step05_inference.json": "699480d3e1c73d9e20667ef09043951c77562267e54b5cb60beb12302ecc5411",
+    "selected_schedules.json": "f7c86b363824ba3590d16d58259999c6a14501da2b2e270fe1c03153e9152bd7",
+    "inference_cells.csv": "260703a859b692362d3fc6f3136f3785f2f23fd913a263c1d6a5308e18d1a403",
+    "inference_summary.json": "3e781508a39a67d7379d1f57ac772dcce8c4bca0eb487a180dd7de3ad656a9e9",
+    "forward_truth.json": "ba32bd94c3d921d55bf444e62e4a87e917b027b0766d225210d90126ab55eeb2"
+  },
+  "scope": "Earlier finite-volume simulation under named assumptions. Mathematical coverage of signed wall-charge confidence sets is a separate endpoint from device qualification.",
+  "prior_time_budget_s": 153.5,
+  "prior_terminal_noise_fA": 5,
+  "alternative_truth": "Clearly specified fresh synthetic fine-grid off-geometry conditions under the original finite-volume transport physics.",
+  "cases": [
+    {
+      "arm": "candidate_0033",
+      "label": "Selected + rect. control",
+      "truth": "fine_grid_off_geometry",
+      "transfer_setting": "Ideal transfer",
+      "coverage_cells_minimized": 42,
+      "minimum_lower95": 0.9579234755545666,
+      "matching_upper95": 0.9717253829863206,
+      "coverage_rate": 0.96533203125,
+      "covered": 1977,
+      "n": 2048,
+      "signed_amplitude_uC_m2": -0.0,
+      "offset_mV": -0.075,
+      "rectification_scale_fA": -5.5,
+      "max_false_nonzero_at_zero": 0.03466796875,
+      "max_model_inadequate_rate": 0.0
+    },
+    {
+      "arm": "candidate_0033",
+      "label": "Selected + rect. control",
+      "truth": "offgrid_gain_error",
+      "transfer_setting": "Gain = 0.75",
+      "coverage_cells_minimized": 42,
+      "minimum_lower95": 0.9207206380277064,
+      "matching_upper95": 0.9396793698274565,
+      "coverage_rate": 0.9306640625,
+      "covered": 1906,
+      "n": 2048,
+      "signed_amplitude_uC_m2": -0.0,
+      "offset_mV": -0.075,
+      "rectification_scale_fA": -5.5,
+      "max_false_nonzero_at_zero": 0.0693359375,
+      "max_model_inadequate_rate": 0.00048828125
+    },
+    {
+      "arm": "candidate_0033",
+      "label": "Selected + rect. control",
+      "truth": "offgrid_wall_leakage",
+      "transfer_setting": "Wall leakage = 0.25",
+      "coverage_cells_minimized": 42,
+      "minimum_lower95": 0.814325487836689,
+      "matching_upper95": 0.8422002657174875,
+      "coverage_rate": 0.82861328125,
+      "covered": 1697,
+      "n": 2048,
+      "signed_amplitude_uC_m2": -21.42926795225876,
+      "offset_mV": 0.0,
+      "rectification_scale_fA": 5.5,
+      "max_false_nonzero_at_zero": 0.03466796875,
+      "max_model_inadequate_rate": 0.0
+    }
+  ]
+}
