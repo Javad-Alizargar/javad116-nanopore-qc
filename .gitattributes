@@ -1,3 +1,5 @@
-* text=auto
-*.csv -text
-*.png binary
+* text=auto eol=lf
+pilot/*.csv -text !eol whitespace=cr-at-eol
+pilot/*.json -text !eol whitespace=cr-at-eol
+pilot/*.svg -text !eol
+*.png binary !eol
