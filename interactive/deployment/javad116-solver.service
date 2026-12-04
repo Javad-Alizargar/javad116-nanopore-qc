@@ -1,0 +1,20 @@
+[Unit]
+Description=StatWhy Javad116 nanopore threshold solver
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/javad116-solver
+ExecStart=/usr/bin/python3 -B /opt/javad116-solver/server.py --port 7316
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+Restart=on-failure
+RestartSec=2s
+MemoryMax=128M
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

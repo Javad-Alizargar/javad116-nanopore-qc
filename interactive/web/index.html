@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="設定奈米孔晶片快篩的誤放行與誤拒絕上限，由後端使用校準批次求出決策門檻，再檢視未參與校準的保留批次。">
+  <link rel="canonical" href="https://statwhy.com/javad116/">
+  <link rel="stylesheet" href="/javad116/lab-v2.css">
+  <script type="module" src="/javad116/lab-v2.js"></script>
+  <title>奈米孔晶片電性篩檢求解器｜StatWhy</title>
+</head>
+<body>
+  <a class="skip" href="#solver">跳到求解器</a>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="https://statwhy.com/" aria-label="StatWhy 首頁">StatWhy</a>
+      <nav aria-label="本頁導覽"><a href="#solver">求解器</a><a href="#methods">計算方法</a><a href="#sources">圖與資料</a></nav>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="intro">
+      <p class="author">國科會 116 年度研究計畫先導研究　<span>Javad Alizargar</span></p>
+      <h1>奈米孔晶片電性篩檢求解器</h1>
+      <p class="lead">替短時電性篩檢選擇放行與拒絕門檻。設定可接受的校準誤判率，查看門檻套用至未參與校準的整批資料後，會有多少晶片需要複驗以及所需時間。</p>
+      <p class="data-disclaimer">本工具使用合成晶片及批次。誤判率和耗時均為所選模擬條件下的結果。</p>
+    </div>
+    <div class="workspace" id="solver">
+      <section class="control-panel" aria-labelledby="control-title">
+        <h2 id="control-title">篩檢條件</h2>
+        <form id="policy-form">
+          <label for="method">篩檢方法</label>
+          <div class="select-wrap"><select id="method" name="method">
+            <option value="guarded">物理特徵＋治具偏移檢查</option>
+            <option value="physics">物理特徵</option>
+            <option value="raw">原始電性特徵</option>
+            <option value="psd">雜訊功率頻譜特徵</option>
+            <option value="rules">固定電性判斷規則</option>
+            <option value="auto">自動選擇校準耗時最短者</option>
+          </select></div>
+          <div class="field">
+            <label for="max_false_accept_pct">校準誤放行率上限</label>
+            <div class="input-unit"><input type="number" id="max_false_accept_pct" name="max_false_accept_pct" min="0" max="30" step="0.1" inputmode="decimal" value="5" required aria-describedby="fa-help"><span aria-hidden="true">%</span></div>
+            <small id="fa-help">參考測試失敗的晶片中，被直接放行的比例。</small>
+          </div>
+          <div class="field">
+            <label for="max_false_reject_pct">校準誤拒絕率上限</label>
+            <div class="input-unit"><input type="number" id="max_false_reject_pct" name="max_false_reject_pct" min="0" max="30" step="0.1" inputmode="decimal" value="8" required aria-describedby="fr-help"><span aria-hidden="true">%</span></div>
+            <small id="fr-help">通過參考測試的晶片中，被直接拒絕的比例。</small>
+          </div>
+          <div class="field">
+            <label for="reference_minutes">單顆晶片完整參考測試時間</label>
+            <div class="input-unit"><input type="number" id="reference_minutes" name="reference_minutes" min="5" max="240" step="1" inputmode="numeric" value="60" required><span aria-hidden="true">分鐘</span></div>
+          </div>
+          <button id="submit" class="primary" type="submit">求解門檻</button>
+        </form>
+        <div class="presets" aria-label="載入範例條件">
+          <button type="button" data-fa="5" data-fr="8" title="誤放行上限 5%，誤拒絕上限 8%">基準 5%／8%</button>
+          <button type="button" data-fa="2" data-fr="3" title="誤放行上限 2%，誤拒絕上限 3%">嚴格 2%／3%</button>
+          <button type="button" data-fa="0" data-fr="0" title="校準批次要求零觀察錯誤">零容許 0%／0%</button>
+        </div>
+      </section>
+      <section class="analysis-panel" aria-labelledby="result-title" id="results">
+        <div class="result-head">
+          <h2 id="result-title">決策與批次評估</h2>
+          <button id="download" class="quiet-button" type="button" hidden>下載 JSON</button>
+        </div>
+        <p id="status" class="request-status" role="status" aria-live="polite">正在取得基準條件的求解結果。</p>
+        <div id="analysis" hidden>
+          <div class="rule-block">
+            <div class="method-line"><strong id="solved-method"></strong><span id="split-meta"></span></div>
+            <dl class="thresholds">
+              <div><dt>直接放行</dt><dd id="low-threshold"></dd></div>
+              <div><dt>送複驗</dt><dd id="confirm-threshold"></dd></div>
+              <div><dt>直接拒絕</dt><dd id="high-threshold"></dd></div>
+            </dl>
+            <p id="guard-note" class="small-note" hidden>治具偏移檢查標記的晶片一律送複驗。</p>
+            <p class="small-note">頁面門檻顯示至小數五位。完整數值可下載 JSON。</p>
+            <p id="calibration-counts" class="calibration-counts"></p>
+            <details id="method-search" hidden>
+              <summary>查看各方法的校準耗時</summary>
+              <ul id="candidate-list"></ul>
+            </details>
+          </div>
+          <div class="holdout">
+            <h3>整批保留資料</h3>
+            <p class="small-note" id="evaluation-note">依序呈現件數／分母、估計值與 95% 信賴區間。區間以整批重抽樣計算，條件為目前模擬情境與已配適模型。重複操作仍使用相同的保留批次。</p>
+            <div class="table-scroller" tabindex="0" role="region" aria-label="可橫向捲動的保留批次結果">
+              <table aria-describedby="evaluation-note">
+                <caption class="screen-reader">兩個保留情境的誤放行、誤拒絕、複驗率與每顆耗時</caption>
+                <thead><tr><th scope="col">情境</th><th scope="col">誤放行</th><th scope="col">誤拒絕</th><th scope="col">送複驗</th><th scope="col">分鐘／顆</th></tr></thead>
+                <tbody id="scenario-rows"></tbody>
+              </table>
+            </div>
+            <p id="time-comparison" class="comparison"></p>
+            <p id="lot-note" class="small-note"></p>
+            <details id="lot-details"><summary>查看各批次件數與誤放行分母</summary>
+              <div class="table-scroller lot-scroll" tabindex="0" role="region" aria-label="個別批次明細">
+                <table><caption class="screen-reader">保留批次明細</caption><thead><tr><th scope="col">情境</th><th scope="col">批次</th><th scope="col">誤放行</th><th scope="col">誤拒絕</th><th scope="col">送複驗</th><th scope="col">分鐘／顆</th></tr></thead><tbody id="lot-rows"></tbody></table>
+              </div>
+            </details>
+          </div>
+        </div>
+        <noscript><p>瀏覽器需要允許 JavaScript，才能送出條件並顯示後端求解結果。下方仍提供資料與程式碼。</p></noscript>
+      </section>
+    </div>
+    <section class="notes" id="methods" aria-labelledby="methods-heading">
+      <h2 id="methods-heading">計算方法</h2>
+      <ol>
+        <li>以 24 個模擬批次配適評分方法。求解器只使用另外 14 個校準批次的分數與參考結果，枚舉放行與拒絕門檻，並在兩個誤判率限制內使直接判定的晶片數最多。</li>
+        <li>用同一組門檻評估兩個從未參與本次求解的情境，各有 20 個模擬批次、每批 48 顆晶片。選用自動方法時，也只比較各方法的校準耗時。</li>
+        <li>每顆晶片的平均模擬耗時為短測時間加上「送複驗比例 × 完整測試時間」。基準方案讓每顆晶片直接完成參考測試，省去短測。</li>
+      </ol>
+      <p class="small-note">求解器的校準限制是樣本內的觀察比例。即使保留資料中觀察到零次誤判，也要同時考量分母、批次差異及區間。短測及複驗時間為規劃假設。</p>
+    </section>
+    <section class="notes sources" id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">圖與可重現資料</h2>
+      <ul>
+        <li><a href="/javad116/assets/figure1-v2.png">量測設計與可識別性圖</a></li>
+        <li><a href="/javad116/assets/figure2-v2.png">保留批次的誤判與耗時圖</a></li>
+        <li><a href="/javad116/assets/results.json">原始模擬分析結果</a></li>
+        <li><a href="/javad116/assets/enrollment_sensitivity.json">驗證樣本規劃敏感度分析</a></li>
+        <li><a href="https://github.com/Javad-Alizargar/javad116-nanopore-qc">原始程式與求解器 API 文件</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="frame foot">Javad Alizargar　國立臺北護理健康大學</footer>
+</body>
+</html>

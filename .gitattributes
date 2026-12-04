@@ -3,3 +3,7 @@ pilot/*.csv -text !eol whitespace=cr-at-eol
 pilot/*.json -text !eol whitespace=cr-at-eol
 pilot/*.svg -text !eol
 *.png binary !eol
+*.pdf binary !eol
+*.gz binary !eol
+figures-zh-TW/*.svg binary !eol
+figures-zh-TW/figure_data.json -text !eol whitespace=cr-at-eol
